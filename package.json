@@ -1,0 +1,6 @@
+{
+  "name":"easy-prompt","productName":"EasyPrompt","version":"1.0.0",
+  "main":"main.js","private":true,
+  "scripts":{"start":"electron .","test":"node --test"},
+  "devDependencies":{"electron":"45.4.1"}
+}

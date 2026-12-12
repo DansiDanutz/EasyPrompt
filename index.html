@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; object-src 'none'"><title>EasyPrompt</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<aside>
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M3 10 16 3 29 10 16 17Z M3 16 16 23 29 16 M3 22 16 29 29 22"/></svg>EasyPrompt</div>
+<button id="reset">＋　New prompt</button>
+<small>WORKFLOW</small>
+<nav><div>Compose</div><div>Proposals</div><div>Clarify</div><div>Review & send</div></nav>
+<footer><small>HARNESSES</small><section id="agents"></section></footer>
+</aside>
+<main><article>
+<section id="compose">
+<small>01　/　COMPOSE</small>
+<h1>What’s on your mind?</h1>
+<p>Start with a rough idea. Three harnesses will each write a prompt.</p>
+<div class="paper"><textarea id="idea" maxlength="8000" placeholder="Describe what you want to accomplish…" autofocus></textarea><div class="row"><span id="count">0 / 8,000</span><button class="primary" id="start" disabled>Develop prompt　↗</button></div></div>
+<div class="note"><b>How it works</b><p>One of the three harnesses is chosen at random to combine the drafts. You’ll get up to three shared questions before reviewing the final prompt.</p></div>
+<p class="fine">Uses your signed-in Codex, Claude and Gemini CLIs. Provider usage may apply.</p>
+</section>
+<section id="working" hidden><small>02　/　PROPOSALS</small><h1>Developing your prompt</h1><p id="status">Waiting for all three drafts…</p><div class="loader"></div></section>
+<section id="clarify" hidden><small>03　/　CLARIFY</small><h1>A few details</h1><p>Answer what you can. Leave any question blank to skip it.</p><div id="questions"></div><button id="finish" class="primary">Finalize prompt　→</button></section>
+<section id="review" hidden><small>04　/　REVIEW & SEND</small><h1>Your final prompt</h1>
+<div class="row"><span id="editor"></span><button id="copy">Copy prompt</button></div>
+<textarea id="final"></textarea>
+<h3>T3 destination</h3>
+<div class="grid"><label>Project<select id="project"></select></label><label>Session<select id="thread"></select></label></div>
+<button id="choose" hidden>Choose or create folder…</button><p id="path"></p>
+<div class="grid"><label>Provider<input id="provider"></label><label>Model<input id="model"></label></div>
+<div class="row"><label>Orchestration<select id="mode"><option value="solo">Single agent</option><option value="swarm">Swarm</option></select></label><button id="send" class="primary">Send to T3　↗</button></div>
+<p class="fine" id="reason"></p><p class="fine">Sending starts work in T3. Swarm adds a delegation request to the prompt.</p></section>
+<section id="done" hidden><small>T3</small><h1>Prompt sent</h1><p id="receipt"></p></section>
+<div id="error" role="alert"></div><details id="drafts" hidden><summary>Compare proposals</summary><div id="versions"></div></details>
+</article></main><script src="ui.js"></script></body></html>
